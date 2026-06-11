@@ -120,8 +120,15 @@ export default function isURL(url, options) {
         ? after_colon
         : after_colon.substring(0, first_slash_position);
       const at_position = before_slash.indexOf('@');
+      const is_host_with_port = /^[0-9]+$/.test(before_slash);
 
-      if (at_position !== -1) {
+      if (is_host_with_port) {
+        if (options.require_protocol) {
+          return false;
+        }
+
+        // Don't consume the colon; let host/port parsing handle it later.
+      } else if (at_position !== -1) {
         const before_at = before_slash.substring(0, at_position);
         const valid_auth_regex = /^[a-zA-Z0-9\-_.%:]*$/;
         const is_valid_auth = valid_auth_regex.test(before_at);
