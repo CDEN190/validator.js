@@ -120,6 +120,8 @@ export default function isURL(url, options) {
         ? after_colon
         : after_colon.substring(0, first_slash_position);
       const at_position = before_slash.indexOf('@');
+      // Numeric text after the first colon is a port for protocol-less hosts.
+      const is_host_with_port = !options.require_protocol && /^[0-9]+$/.test(before_slash);
 
       if (at_position !== -1) {
         const before_at = before_slash.substring(0, at_position);
@@ -141,7 +143,7 @@ export default function isURL(url, options) {
             return false;
           }
         }
-      } else {
+      } else if (!is_host_with_port) {
         // No @ symbol, this is definitely a protocol
         url = cleanUpProtocol(potential_protocol);
 
