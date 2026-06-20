@@ -499,6 +499,7 @@ describe('Validators', () => {
         'localhost',
         'localhost:3000',
         'service-name:8080',
+        'my-3272-service:9000',
         'https://localhost',
         'http://localhost:3000',
         'http://service-name:8080',
