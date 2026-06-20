@@ -113,8 +113,14 @@ export default function isURL(url, options) {
     // 2. There's an `@` symbol before any `/`
     // 3. The part before `@` contains only valid auth characters (alphanumeric, -, _, ., %, :)
     const starts_with_slashes = after_colon.slice(0, 2) === '//';
+    const is_port = /^[0-9]+(?:\/|$)/.test(after_colon);
 
-    if (!starts_with_slashes) {
+    if (!starts_with_slashes && is_port) {
+      // This is a hostname with a port, not a protocol (e.g., localhost:3000)
+      if (options.require_protocol) {
+        return false;
+      }
+    } else if (!starts_with_slashes) {
       const first_slash_position = after_colon.indexOf('/');
       const before_slash = first_slash_position === -1
         ? after_colon
